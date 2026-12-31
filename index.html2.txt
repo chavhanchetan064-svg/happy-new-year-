@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027 🎆</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top, #30205e, #09051b 70%);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+.container {
+    padding: 30px 20px;
+    width: 100%;
+    max-width: 500px;
+    position: relative;
+    z-index: 2;
+}
+
+.emoji {
+    font-size: 65px;
+    animation: bounce 2s infinite;
+}
+
+h1 {
+    font-size: clamp(38px, 10vw, 65px);
+    margin: 20px 0;
+    background: linear-gradient(90deg, #ffdf70, #ff7bcb, #70eaff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 15px #ffb7e5);
+}
+
+.year {
+    font-size: 85px;
+    font-weight: 900;
+    color: #ffd76b;
+    text-shadow: 0 0 20px #ff9900,
+                 0 0 40px #ff6600;
+}
+
+.message {
+    font-size: 18px;
+    line-height: 1.8;
+    margin: 20px 0;
+    color: #eee2ff;
+}
+
+.wish {
+    font-size: 17px;
+    color: #ffd98e;
+    margin-bottom: 30px;
+}
+
+button {
+    background: linear-gradient(45deg, #ffb347, #ff4f91);
+    border: none;
+    padding: 15px 30px;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ff5599;
+    transition: 0.3s;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+.particle {
+    position: absolute;
+    color: #ffd700;
+    animation: float 6s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    20% { opacity: 1; }
+    100% {
+        transform: translateY(-10vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="emoji">🎆🥳🎉</div>
+
+    <h1>Happy New Year</h1>
+
+    <div class="year">2027</div>
+
+    <p class="message">
+        May this New Year bring you endless happiness,
+        beautiful memories, success and lots of love.
+        May all your dreams come true! ❤️
+    </p>
+
+    <p class="wish">
+        ✨ New Year, New Beginnings, New Hopes ✨
+    </p>
+
+    <button onclick="shareWish()">
+        💌 Share This Wish
+    </button>
+</div>
+
+<script>
+function createParticle() {
+    const particle = document.createElement("div");
+    particle.className = "particle";
+    particle.innerHTML = ["✨", "⭐", "💖", "🎊", "🌟"][
+        Math.floor(Math.random() * 5)
+    ];
+
+    particle.style.left = Math.random() * 100 + "vw";
+    particle.style.fontSize = (15 + Math.random() * 20) + "px";
+    particle.style.animationDuration = (4 + Math.random() * 5) + "s";
+
+    document.body.appendChild(particle);
+
+    setTimeout(() => particle.remove(), 9000);
+}
+
+setInterval(createParticle, 300);
+
+function shareWish() {
+    const message = "🎆 Happy New Year 2027! 🥳\n\nMay your year be filled with happiness, love, success and beautiful memories! ❤️✨";
+
+    if (navigator.share) {
+        navigator.share({
+            title: "Happy New Year 2027!",
+            text: message
+        });
+    } else {
+        navigator.clipboard.writeText(message);
+        alert("New Year wish copied! Share it with your friends ❤️");
+    }
+}
+</script>
+
+</body>
+</html>
